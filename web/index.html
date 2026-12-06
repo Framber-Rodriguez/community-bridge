@@ -1,11 +1,293 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1833"><meta name="description" content="Community Bridge helps Huntsville neighbors find local support and take their next step."><title>Community Bridge · A little help. A way forward.</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script><link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' fill='none' aria-hidden='true'%3E%3Crect width='48' height='48' rx='13' fill='%231766df'/%3E%3Cpath d='M10 32h28M13 31V17m22 14V17M13 19c6 0 7 10 11 10s5-10 11-10M19 26v6m10-6v6M24 28v4' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%23ffc77d'/%3E%3C/svg%3E"></head>
-<body><a class="skip" href="#main">Skip to content</a><header><a href="#" class="brand" aria-label="Community Bridge home"><span class="brandmark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#1766df"/><path d="M10 32h28M13 31V17m22 14V17M13 19c6 0 7 10 11 10s5-10 11-10M19 26v6m10-6v6M24 28v4" stroke="white" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="13" r="3" fill="#ffc77d"/></svg></span><span>community<span class="brandlight">bridge</span><small data-i="brandline">GOOD NEIGHBORS. CLEAR NEXT STEPS.</small></span></a><nav aria-label="Main navigation"><button data-view="discover" class="navitem active" data-i="findhelp">Find support</button><button data-view="plan" class="navitem"><span data-i="myplan">My plan</span> <span id="plan-count" class="count">0</span></button><button data-view="give" class="navitem" data-i="give">Give back</button></nav><div class="header-right"><button id="language" class="lang" aria-label="Switch to Spanish">◎ <span>EN</span> / ES</button><button id="pitch" class="outline small" data-i="pitch">Our story ↗</button></div></header>
-<main id="main"><div class="locationbar"><span><i class="dot"></i> <span data-i="pilot">HUNTSVILLE, ALABAMA · COMMUNITY PILOT</span></span><a href="tel:211" data-i="human">Prefer a person? Call 211 ↗</a></div>
-<section id="discover" class="page"><section class="hero"><div class="herocopy"><div class="eyebrow"><span class="tinyline"></span><span data-i="eyebrow">FOR EVERY NEIGHBOR. EVERY NEXT CHAPTER.</span></div><h1 data-i="hero">A little help.<br>A way <em>forward.</em></h1><p data-i="herotext">Life gets complicated. Finding support shouldn't.<br>Connect with local resources and take your next step, together.</p><div class="heroactions"><button class="primary" id="start"><span data-i="guide">Help me find my way</span> <span>↗</span></button><button class="textbutton" id="browse" data-i="browse">Explore resources ↓</button></div><div class="reassure"><span>✓ <span data-i="free">Free to explore</span></span><span>✓ <span data-i="everyone">Open to everyone</span></span><span>✓ <span data-i="noaccount">No account needed</span></span></div></div><div class="heroart" aria-hidden="true"><svg viewBox="0 0 550 340"><defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#305f53" opacity=".14"/></pattern></defs><rect width="550" height="340" fill="url(#grid)"/><circle cx="370" cy="94" r="65" fill="#ffc77d"/><path d="M0 274Q130 225 255 272T550 260V340H0Z" fill="#dbe7ff"/><path d="M0 310Q120 264 280 306T550 287V340H0Z" fill="#afc8ed"/><path d="M58 252H495" stroke="#407bd8" stroke-width="12"/><path d="M111 252V140M440 252V140M111 155Q275 370 440 155" fill="none" stroke="#407bd8" stroke-width="7"/><path d="M150 252V199M194 252V240M238 252V265M282 252V273M326 252V265M370 252V237M412 252V196" stroke="#407bd8" stroke-width="3"/><rect x="102" y="127" width="18" height="133" rx="6" fill="#407bd8"/><rect x="431" y="127" width="18" height="133" rx="6" fill="#407bd8"/><path d="M55 324V281M40 297Q55 264 72 297" stroke="#6d92c7" stroke-width="6" fill="none"/><g fill="#172d59"><circle cx="264" cy="213" r="8"/><path d="M255 224H273L279 245H249Z"/><path d="M258 242V252M270 242V252" stroke="#172d59" stroke-width="5"/><circle cx="305" cy="213" r="8"/><path d="M296 224H314V245H296Z"/><path d="M300 242V252M310 242V252M273 230L295 234" stroke="#172d59" stroke-width="5"/></g></svg><div class="art-label"><span class="avatars">A <b>J</b> <i>M</i></span><div><strong data-i="stronger">Stronger, together.</strong><small data-i="arttext">Support starts with connection.</small></div><span class="heart">♡</span></div><span class="artnote" data-i="artnote">BUILDING BRIDGES, RIGHT HERE AT HOME.</span></div></section>
-<section class="finder" id="resources"><div class="sectionheading"><div><span class="eyebrow" data-i="startwhere">START WHERE YOU ARE</span><h2 data-i="need">What would make today easier?</h2></div><span class="localtag" data-i="local">⌖ Huntsville & North Alabama</span></div><form id="searchform" class="searchrow"><span aria-hidden="true">⌕</span><input id="search" type="search" data-ph="searchph" placeholder="Search food, a ride, a job, or describe what you need…" aria-label="Search community resources"><button class="primary" type="submit" data-i="search">Find support ↗</button></form><div id="categories" class="categories"></div><div class="search-examples"><span id="try-label">Try searching:</span><button data-query="tutoring" data-esquery="tutorías">Tutoring / Tutorías ↗</button><button data-query="mental wellness" data-esquery="salud mental">Wellness / Bienestar ↗</button><button data-query="legal" data-esquery="legal">Legal support ↗</button><button data-query="clothing" data-esquery="ropa">Clothing / Ropa ↗</button></div><div class="filterbar"><label><span id="sort-label">Sort by</span><select id="sort"><option value="relevance">Recommended</option><option value="name">Name A–Z</option></select></label><label class="savedfilter"><input id="saved-only" type="checkbox"><span id="saved-label">Saved only</span></label></div><div class="resultshead"><div><h3 id="results-title"></h3><span id="result-count" class="muted"></span></div><button id="reset" class="textbutton" data-i="reset">Reset filters ↺</button></div><div id="resource-grid" class="resource-grid" aria-live="polite"></div><div class="source-note"><span>ⓘ</span><p data-i="sourcenote">Listings link to official sources reviewed October 14, 2026. Availability, hours, fees, and eligibility can change. Confirm with the provider before traveling. These organizations are independent of Community Bridge.</p></div></section>
-<section class="guidebanner"><span class="bannericon">✳</span><div><span class="eyebrow" data-i="notsure">NOT SURE WHERE TO START?</span><h2 data-i="oneat">One small step is a good start.</h2><p data-i="guidecopy">Tell us a little about your situation. We'll help you put a plan together.</p></div><button class="primary" id="guided-bottom" data-i="buildplan">Build my plan ↗</button></section><section class="how"><div><span class="eyebrow" data-i="how">A BRIDGE, NOT ANOTHER BARRIER</span><h2 data-i="howtitle">From “where do I start?”<br>to “I can do this.”</h2></div><article><b>01</b><h3 data-i="how1">Share what you need</h3><p data-i="how1p">Use your own words, in English or Spanish.</p></article><article><b>02</b><h3 data-i="how2">Find a connection</h3><p data-i="how2p">Explore relevant local services with official sources.</p></article><article><b>03</b><h3 data-i="how3">Take your next step</h3><p data-i="how3p">Save resources, track tasks, and set a reminder.</p></article></section></section>
-<section id="plan" class="page hidden"><div class="pagetitle"><span class="eyebrow" data-i="yourpace">YOUR NEXT STEP. YOUR OWN PACE.</span><h1 data-i="plantitle">Your way forward.</h1><p data-i="planintro">A little progress adds up. Keep your resources and next steps together.</p></div><div class="plan-toolbar"><span id="progress-text"></span><div><button id="calendar" class="outline" data-i="remind">Set a reminder</button><button id="print" class="primary" data-i="print">Print my plan ↗</button></div></div><div class="progress-track"><div id="progress"></div></div><div id="plan-list"></div><p class="privacy" data-i="privacy">Your plan stays in this browser on this device. It isn't sent to an organization. Avoid saving sensitive information on a shared device.</p><button id="clearplan" class="textbutton" data-i="clear">Clear my saved plan</button></section>
-<section id="give" class="page hidden"><div class="pagetitle"><span class="eyebrow" data-i="giveeyebrow">A COMMUNITY GROWS WHEN WE SHOW UP</span><h1 data-i="givetitle">Be someone's<br><em>way forward.</em></h1><p data-i="giveintro">Have a little time to give? Start with an organization already doing good nearby.</p></div><div class="givegrid"><article class="givecard"><div class="giveemoji">♡</div><span class="eyebrow" data-i="food">FOOD & GROCERIES</span><h2>Food Bank of North Alabama</h2><p data-i="volfood">Explore volunteer opportunities that support hunger relief in North Alabama.</p><a class="primary" href="https://foodbanknorthal.org/get-involved/" target="_blank" rel="noopener" data-i="volunteer">Explore volunteering ↗</a></article><article class="givecard pale"><div class="giveemoji">⌂</div><span class="eyebrow" data-i="community">COMMUNITY CONNECTIONS</span><h2 data-i="localknow">Know a helpful resource?</h2><p data-i="suggestcopy">Prepare a resource suggestion to share with the Community Bridge team. This pilot downloads your suggestion; it does not publish it.</p><button class="outline" id="suggest" data-i="suggest">Suggest a resource ↗</button></article></div></section>
-</main><footer><a class="footerbrand" href="#">communitybridge <span>↗</span></a><p data-i="footermsg">Built for neighbors. Designed for a better tomorrow.</p><div><span data-i="prototype">Pitch pilot · Guided matching demo</span><button id="about" class="textbutton" data-i="about">About this pilot</button></div></footer><div id="toast" role="status"></div><dialog id="modal"><button id="close-modal" class="close" aria-label="Close">×</button><div id="modalcontent"></div></dialog>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08332f">
+  <meta name="description" content="Community Bridge helps Huntsville and North Alabama neighbors find free local support in English and Spanish, build a simple action plan, and take the next step.">
+  <meta property="og:title" content="Community Bridge · A little help. A way forward.">
+  <meta property="og:description" content="Find local support in Huntsville and North Alabama, in English and Spanish. Free, no account needed.">
+  <meta property="og:type" content="website">
+  <title>Community Bridge · A little help. A way forward.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='13' fill='%230d6e66'/%3E%3Cpath d='M10 32h28M13 31V17m22 14V17M13 19c6 0 7 10 11 10s5-10 11-10M19 26v6m10-6v6M24 28v4' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%23f0a23b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
+
+<!-- Urgent help: always visible, never hidden behind a click -->
+<aside class="urgent" aria-label="Urgent help">
+  <div class="wrap urgent-inner">
+    <span class="urgent-label" data-i="urgentlabel">Need help right now?</span>
+    <a href="tel:911" class="urgent-link danger"><b>911</b> <span data-i="u911">Emergency</span></a>
+    <a href="tel:988" class="urgent-link"><b>988</b> <span data-i="u988">Crisis line · call or text</span></a>
+    <a href="tel:211" class="urgent-link"><b>211</b> <span data-i="u211">Talk to a local specialist</span></a>
+  </div>
+</aside>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#" class="brand" aria-label="Community Bridge home">
+      <span class="brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="13" fill="currentColor"/><path d="M10 32h28M13 31V17m22 14V17M13 19c6 0 7 10 11 10s5-10 11-10M19 26v6m10-6v6M24 28v4" stroke="white" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="13" r="3" fill="#f0a23b"/></svg></span>
+      <span class="brandtext">Community<b>Bridge</b><small data-i="brandline">Good neighbors. Clear next steps.</small></span>
+    </a>
+    <nav class="mainnav" aria-label="Main navigation">
+      <button data-view="discover" class="navitem active"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span data-i="findhelp">Find support</span></button>
+      <button data-view="plan" class="navitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span data-i="myplan">My plan</span><span id="plan-count" class="count">0</span></button>
+      <button data-view="give" class="navitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span data-i="give">Give back</span></button>
+    </nav>
+    <div class="header-tools">
+      <button id="textsize" class="toolbtn" aria-pressed="false" title="Larger text"><span aria-hidden="true">A<sup>+</sup></span><span class="sr" data-i="textsize">Larger text</span></button>
+      <button id="language" class="toolbtn lang" aria-label="Switch to Spanish"><span>EN</span> / ES</button>
+      <button id="pitch" class="btn outline small hide-sm" data-i="pitch">Our story</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ DISCOVER ============ -->
+<section id="discover" class="page">
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="herocopy">
+        <span class="pill"><i class="dot"></i><span data-i="pilot">Huntsville, Alabama · Community pilot</span></span>
+        <h1 data-i="hero">A little help.<br>A way <em>forward.</em></h1>
+        <p class="lead" data-i="herotext">Life gets complicated. Finding support shouldn't. Connect with trusted local resources in English or Spanish, and leave with a clear next step.</p>
+        <div class="heroactions">
+          <button class="btn primary lg" id="start"><span data-i="guide">Help me find my way</span> <span aria-hidden="true">→</span></button>
+          <button class="btn ghost lg" id="browse" data-i="browse">Browse resources</button>
+        </div>
+        <ul class="reassure">
+          <li data-i="free">Free to use</li>
+          <li data-i="everyone">Open to everyone</li>
+          <li data-i="noaccount">No account needed</li>
+          <li data-i="bilingual">English &amp; Español</li>
+        </ul>
+      </div>
+      <div class="heroart" aria-hidden="true">
+        <svg viewBox="0 0 550 360">
+          <defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" opacity=".18"/></pattern></defs>
+          <rect width="550" height="360" rx="28" fill="#0b4743"/>
+          <rect width="550" height="360" rx="28" fill="url(#grid)"/>
+          <circle cx="380" cy="100" r="62" fill="#f0a23b"/>
+          <path d="M0 290Q130 240 255 288T550 276V332a28 28 0 0 1-28 28H28a28 28 0 0 1-28-28Z" fill="#11605a"/>
+          <path d="M0 322Q120 282 280 320T550 304V332a28 28 0 0 1-28 28H28a28 28 0 0 1-28-28Z" fill="#167a71"/>
+          <path d="M58 262H495" stroke="#cfe8e2" stroke-width="12" stroke-linecap="round"/>
+          <path d="M111 262V150M440 262V150M111 165Q275 380 440 165" fill="none" stroke="#cfe8e2" stroke-width="7"/>
+          <path d="M150 262V209M194 262V250M238 262V275M282 262V283M326 262V275M370 262V247M412 262V206" stroke="#cfe8e2" stroke-width="3"/>
+          <rect x="102" y="137" width="18" height="133" rx="6" fill="#cfe8e2"/>
+          <rect x="431" y="137" width="18" height="133" rx="6" fill="#cfe8e2"/>
+          <g fill="#ffffff"><circle cx="264" cy="223" r="8"/><path d="M255 234H273L279 255H249Z"/><circle cx="305" cy="223" r="8"/><path d="M296 234H314V255H296Z"/></g>
+          <path d="M258 252V262M270 252V262M300 252V262M310 252V262M273 240L295 244" stroke="#ffffff" stroke-width="5"/>
+        </svg>
+        <div class="art-card">
+          <span class="art-icon">♡</span>
+          <div><strong data-i="stronger">Stronger, together.</strong><small data-i="arttext">Support starts with connection.</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats wrap" aria-label="At a glance">
+    <div><b id="stat-resources">0</b><span data-i="statres">trusted resources</span></div>
+    <div><b id="stat-cats">0</b><span data-i="statcats">categories of support</span></div>
+    <div><b>2</b><span data-i="statlang">languages</span></div>
+    <div><b>$0</b><span data-i="statcost">cost to you</span></div>
+  </section>
+
+  <section class="finder wrap" id="resources">
+    <div class="sectionheading">
+      <div>
+        <span class="eyebrow" data-i="startwhere">Start where you are</span>
+        <h2 data-i="need">What would make today easier?</h2>
+      </div>
+      <span class="localtag" data-i="local">Huntsville &amp; North Alabama</span>
+    </div>
+
+    <form id="searchform" class="searchrow" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="search" type="search" data-ph="searchph" placeholder="Search food, a ride, a job, or describe what you need…" aria-label="Search community resources" autocomplete="off">
+      <button class="btn primary" type="submit" data-i="search">Search</button>
+    </form>
+    <div class="search-examples">
+      <span id="try-label">Popular:</span>
+      <button data-query="food" data-esquery="comida">Food / Comida</button>
+      <button data-query="rent" data-esquery="alquiler">Rent / Alquiler</button>
+      <button data-query="tutoring" data-esquery="tutorías">Tutoring / Tutorías</button>
+      <button data-query="mental wellness" data-esquery="salud mental">Wellness / Bienestar</button>
+      <button data-query="legal" data-esquery="abogado">Legal / Legal</button>
+    </div>
+
+    <div id="categories" class="categories"></div>
+
+    <div class="resultsbar">
+      <div>
+        <h3 id="results-title"></h3>
+        <span id="result-count" class="muted"></span>
+      </div>
+      <div class="filters">
+        <label class="select"><span id="sort-label">Sort by</span>
+          <select id="sort"><option value="relevance">Recommended</option><option value="name">Name A–Z</option></select>
+        </label>
+        <label class="switch"><input id="saved-only" type="checkbox"><span class="track" aria-hidden="true"></span><span id="saved-label">Saved only</span></label>
+        <button id="reset" class="btn text small" data-i="reset">Reset</button>
+      </div>
+    </div>
+    <div id="resource-grid" class="resource-grid" aria-live="polite"></div>
+    <p class="source-note" data-i="sourcenote">Listings link to official sources. Review dates appear in each resource's details. Availability, hours, fees, and eligibility can change, so confirm with the provider before traveling. These organizations are independent of Community Bridge.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="guidebanner">
+      <div>
+        <span class="eyebrow light" data-i="notsure">Not sure where to start?</span>
+        <h2 data-i="oneat">One small step is a good start.</h2>
+        <p data-i="guidecopy">Answer three quick questions and we'll suggest resources and build a checklist you can save, print, or scan to your phone.</p>
+      </div>
+      <button class="btn accent lg" id="guided-bottom" data-i="buildplan">Build my plan →</button>
+    </div>
+  </section>
+
+  <section class="how wrap">
+    <div class="how-title">
+      <span class="eyebrow" data-i="how">A bridge, not another barrier</span>
+      <h2 data-i="howtitle">From “where do I start?” to “I can do this.”</h2>
+    </div>
+    <ol class="how-steps">
+      <li><b>1</b><h3 data-i="how1">Share what you need</h3><p data-i="how1p">Use your own words, in English or Spanish. No program names needed.</p></li>
+      <li><b>2</b><h3 data-i="how2">Find a connection</h3><p data-i="how2p">See local services with official links, what to know, and how to reach them.</p></li>
+      <li><b>3</b><h3 data-i="how3">Take your next step</h3><p data-i="how3p">Save a checklist, set a reminder, or print your plan with QR codes.</p></li>
+    </ol>
+  </section>
+
+  <section class="prepare wrap" id="prepare">
+    <div class="prepare-copy">
+      <span class="eyebrow" data-i="prepeyebrow">Be ready for your visit</span>
+      <h2 data-i="preptitle">What to bring when you ask for help</h2>
+      <p data-i="prepintro">Every program is different, but many ask for the same few documents. Gathering them ahead of time can save you a second trip.</p>
+      <p class="hint" data-i="prepnote">Always ask the provider what they require. Not every item applies to every program.</p>
+    </div>
+    <ul class="preplist" id="preplist"></ul>
+  </section>
+
+  <section class="share wrap" id="share">
+    <div class="share-card">
+      <div class="share-copy">
+        <span class="eyebrow light" data-i="shareeyebrow">Take it with you</span>
+        <h2 data-i="sharetitle">Scan to open Community Bridge on any phone.</h2>
+        <p data-i="sharecopy">Share it with a neighbor, or print a bilingual flyer for a library, school, church, or front desk.</p>
+        <div class="share-actions">
+          <button class="btn accent" id="flyer" data-i="flyer">Print a flyer</button>
+          <button class="btn ghost" id="copylink" data-i="copylink">Copy link</button>
+          <button class="btn ghost" id="sharebtn" data-i="sharebtn" hidden>Share…</button>
+        </div>
+      </div>
+      <figure class="qrframe" id="site-qr"></figure>
+    </div>
+  </section>
+
+  <section class="faq wrap" id="faq">
+    <div>
+      <span class="eyebrow" data-i="faqeyebrow">Questions</span>
+      <h2 data-i="faqtitle">Good to know</h2>
+    </div>
+    <div class="faq-list" id="faq-list"></div>
+  </section>
+</section>
+
+<!-- ============ MY PLAN ============ -->
+<section id="plan" class="page hidden">
+  <div class="wrap">
+    <div class="pagetitle">
+      <span class="eyebrow" data-i="yourpace">Your next step. Your own pace.</span>
+      <h1 data-i="plantitle">Your way forward.</h1>
+      <p class="lead" data-i="planintro">A little progress adds up. Keep your resources and next steps together.</p>
+    </div>
+    <div class="plan-summary">
+      <div class="ring" id="ring" style="--p:0"><span id="ring-text">0%</span></div>
+      <div class="plan-summary-copy">
+        <strong id="progress-text"></strong>
+        <span class="muted" data-i="progresshint">Check off steps as you go. Your progress is saved on this device.</span>
+      </div>
+      <div class="plan-actions">
+        <button id="calendar" class="btn outline" data-i="remind">Set a reminder</button>
+        <button id="print" class="btn primary" data-i="print">Print with QR codes</button>
+      </div>
+    </div>
+    <div id="plan-list" class="plan-list"></div>
+    <div class="plan-footer">
+      <p class="privacy" data-i="privacy">Your plan stays in this browser on this device. It isn't sent to any organization. Avoid saving sensitive information on a shared device.</p>
+      <button id="clearplan" class="btn text small" data-i="clear">Clear my saved plan</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GIVE BACK ============ -->
+<section id="give" class="page hidden">
+  <div class="wrap">
+    <div class="pagetitle">
+      <span class="eyebrow" data-i="giveeyebrow">A community grows when we show up</span>
+      <h1 data-i="givetitle">Be someone's <em>way forward.</em></h1>
+      <p class="lead" data-i="giveintro">Have a little time to give? Start with an organization already doing good nearby.</p>
+    </div>
+    <div class="givegrid">
+      <article class="givecard">
+        <span class="eyebrow" data-i="food">Food &amp; groceries</span>
+        <h2>Food Bank of North Alabama</h2>
+        <p data-i="volfood">Explore volunteer opportunities that support hunger relief in North Alabama.</p>
+        <div class="givecard-row">
+          <a class="btn primary" href="https://foodbanknorthal.org/get-involved/" target="_blank" rel="noopener" data-i="volunteer">Explore volunteering ↗</a>
+          <figure class="qrframe small" data-qr="https://foodbanknorthal.org/get-involved/"></figure>
+        </div>
+      </article>
+      <article class="givecard pale">
+        <span class="eyebrow" data-i="community">Community connections</span>
+        <h2 data-i="localknow">Know a helpful resource?</h2>
+        <p data-i="suggestcopy">Prepare a resource suggestion to share with the Community Bridge team. This pilot downloads your suggestion; it does not publish it.</p>
+        <button class="btn outline" id="suggest" data-i="suggest">Suggest a resource</button>
+      </article>
+      <article class="givecard accentcard">
+        <span class="eyebrow" data-i="spread">Spread the word</span>
+        <h2 data-i="spreadtitle">Put a flyer where people look for help.</h2>
+        <p data-i="spreadcopy">A printed QR code at a library, clinic, school, or church front desk helps neighbors find support in seconds.</p>
+        <button class="btn primary" id="flyer2" data-i="flyer">Print a flyer</button>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="footerbrand" href="#">Community<b>Bridge</b></a>
+      <p data-i="footermsg">Built for neighbors. Designed for a better tomorrow.</p>
+    </div>
+    <div>
+      <h4 data-i="fnav">Explore</h4>
+      <button class="footlink" data-view="discover" data-i="findhelp">Find support</button>
+      <button class="footlink" data-view="plan" data-i="myplan">My plan</button>
+      <button class="footlink" data-view="give" data-i="give">Give back</button>
+      <button class="footlink" id="about" data-i="about">About this pilot</button>
+    </div>
+    <div>
+      <h4 data-i="fhelp">Get help now</h4>
+      <a class="footlink" href="tel:911">911 · <span data-i="u911">Emergency</span></a>
+      <a class="footlink" href="tel:988">988 · <span data-i="u988">Crisis line · call or text</span></a>
+      <a class="footlink" href="tel:211">211 · <span data-i="u211">Talk to a local specialist</span></a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span data-i="prototype">Community pilot · AI-assisted support</span>
+    <span data-i="nopartner">Listed organizations are independent. No partnership is implied.</span>
+  </div>
+</footer>
+
+<div id="printarea" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+<dialog id="modal"><button id="close-modal" class="close" aria-label="Close">×</button><div id="modalcontent"></div></dialog>
+</body>
+</html>

@@ -12,6 +12,10 @@ Public site: https://community-bridge-huntsville.bframber12.chatgpt.site
 - Browser-local saved plans, checklists, calendar-file downloads and printing
 - Volunteer link and resource-suggestion downloads
 - Built-in pitch presentation
+- Always-visible urgent help bar (911, 988, 211)
+- QR codes generated on the device (no third-party QR service): on each resource's details, on every saved-plan card, in the printed plan (one per resource), on the volunteer card, and in a "Take it with you" share section
+- Printable bilingual flyer with a large QR code, for libraries, schools, churches, and front desks
+- "What to bring" checklist, FAQ, larger-text toggle, mobile bottom navigation, and `?lang=es` links that open the site in Spanish
 
 ## Source
 

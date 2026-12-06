@@ -15,6 +15,9 @@ Public site: https://community-bridge-huntsville.bframber12.chatgpt.site
 - Always-visible urgent help bar (911, 988, 211)
 - QR codes generated on the device (no third-party QR service): on each resource's details, on every saved-plan card, in the printed plan (one per resource), on the volunteer card, and in a "Take it with you" share section
 - Printable bilingual flyer with a large QR code, for libraries, schools, churches, and front desks
+- Location: on the first visit the app asks for a ZIP code (or "Use my location", or skip). It stays on the device; GPS is compared to region centers in the browser and never sent anywhere. `?zip=12345` links preset it
+- Nationwide coverage: 11 reviewed national services (211, findhelp.org, National Hunger Hotline, American Job Centers, health centers, 988, LawHelp.org, USA.gov Benefit Finder, Eldercare Locator, Childcare.gov, VA). findhelp.org and American Job Center links start the search at the visitor's ZIP
+- Regions: the Huntsville catalog is the first region (ZIP prefixes 357/358). Add a region in the `regions` list in `web/app.js`. Live AI runs only inside the Huntsville region, because the backend validates recommendations against that catalog
 - "What to bring" checklist, FAQ, larger-text toggle, mobile bottom navigation, and `?lang=es` links that open the site in Spanish
 
 ## Source

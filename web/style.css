@@ -142,6 +142,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 500; }
 }
 .navitem svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .navitem:hover { background: var(--brand-50); color: var(--brand); }
+.navitem { white-space: nowrap; }
 .navitem.active { background: var(--brand); color: #fff; }
 .count { min-width: 1.4rem; height: 1.4rem; padding-inline: .35rem; border-radius: 999px; background: var(--accent); color: var(--brand-900); font-size: .75rem; font-weight: 800; display: inline-grid; place-items: center; }
 
@@ -194,7 +195,22 @@ em { font-family: var(--serif); font-style: italic; font-weight: 500; }
 /* ---------- Finder ---------- */
 section.finder, .how, .prepare, .share, .faq { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
 .sectionheading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.5rem; }
-.localtag { font-size: .85rem; font-weight: 600; color: var(--brand); background: var(--brand-50); padding: .4rem .8rem; border-radius: 999px; }
+.localtag { font-size: .85rem; font-weight: 600; color: var(--brand); background: var(--brand-50); padding: .4rem .8rem; border-radius: 999px; border: 1px solid transparent; }
+.localtag:hover { border-color: var(--brand); }
+
+/* Location */
+.toolbtn.loc { display: inline-flex; align-items: center; gap: .3rem; max-width: 220px; }
+.toolbtn.loc #loctext { overflow: hidden; text-overflow: ellipsis; }
+.coverage { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin: -.75rem 0 1.5rem; padding: 1rem 1.2rem; border-radius: var(--radius-sm); background: var(--accent-50); border: 1px solid #f6d9ab; }
+.coverage[hidden] { display: none; }
+.coverage p { flex: 1; min-width: 260px; color: var(--ink-2); font-size: .93rem; }
+.coverage strong { color: var(--ink); }
+.coverage-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.natbadge { display: inline-block; margin-left: .35rem; padding: .05rem .45rem; border-radius: 999px; background: var(--brand-50); color: var(--brand); font-size: .66rem; letter-spacing: .04em; }
+.loc-privacy { margin-top: 1rem; }
+.loc-skip { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+#locstatus:empty { display: none; }
+#locstatus { color: var(--accent-800); margin-top: -.5rem; }
 .localtag::before { content: "⌖ "; }
 
 .searchrow {
@@ -422,6 +438,12 @@ dialog[open] { animation: pop .2s ease-out; }
 .share-modal .qrframe { width: 180px; border: 1px solid var(--line); box-shadow: none; }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .hide-sm { display: none; }
+  .brandtext small { display: none; }
+  .header-inner { gap: .75rem; }
+  .navitem { padding-inline: .7rem; }
+}
 @media (max-width: 960px) {
   .hero-inner, .how, .prepare, .faq { grid-template-columns: 1fr; gap: 2rem; }
   .heroart { max-width: 560px; }
@@ -448,7 +470,10 @@ dialog[open] { animation: pop .2s ease-out; }
   .navitem { flex-direction: column; gap: .15rem; font-size: .72rem; padding: .4rem .6rem; border-radius: 12px; position: relative; }
   .navitem svg { width: 22px; height: 22px; }
   .navitem .count { position: absolute; top: 0; right: .2rem; }
-  .header-tools { margin-left: auto; }
+  .header-tools { margin-left: auto; gap: .35rem; }
+  .brandtext { font-size: 1.05rem; }
+  .toolbtn { padding-inline: .55rem; }
+  .toolbtn.loc { max-width: 112px; }
   .urgent-label { display: none; }
   .urgent-inner { gap: .2rem 1rem; }
   .urgent-link span { font-size: .78rem; }
@@ -468,6 +493,9 @@ dialog[open] { animation: pop .2s ease-out; }
   .detail-qr { display: none; } /* already on a phone */
   #modalcontent { padding: 1.5rem 1.25rem; }
   .footer-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .brandtext { display: none; } /* logo only, so location + language fit */
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }

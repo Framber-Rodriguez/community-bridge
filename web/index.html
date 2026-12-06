@@ -38,6 +38,7 @@
       <button data-view="give" class="navitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span data-i="give">Give back</span></button>
     </nav>
     <div class="header-tools">
+      <button id="locbtn" class="toolbtn loc"><span aria-hidden="true">📍</span> <span id="loctext">Set location</span></button>
       <button id="textsize" class="toolbtn" aria-pressed="false" title="Larger text"><span aria-hidden="true">A<sup>+</sup></span><span class="sr" data-i="textsize">Larger text</span></button>
       <button id="language" class="toolbtn lang" aria-label="Switch to Spanish"><span>EN</span> / ES</button>
       <button id="pitch" class="btn outline small hide-sm" data-i="pitch">Our story</button>
@@ -53,7 +54,7 @@
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="herocopy">
-        <span class="pill"><i class="dot"></i><span data-i="pilot">Huntsville, Alabama · Community pilot</span></span>
+        <span class="pill"><i class="dot"></i><span id="pilot">Huntsville, Alabama · Community pilot</span></span>
         <h1 data-i="hero">A little help.<br>A way <em>forward.</em></h1>
         <p class="lead" data-i="herotext">Life gets complicated. Finding support shouldn't. Connect with trusted local resources in English or Spanish, and leave with a clear next step.</p>
         <div class="heroactions">
@@ -104,7 +105,7 @@
         <span class="eyebrow" data-i="startwhere">Start where you are</span>
         <h2 data-i="need">What would make today easier?</h2>
       </div>
-      <span class="localtag" data-i="local">Huntsville &amp; North Alabama</span>
+      <button class="localtag" id="localtag" data-loc>Huntsville &amp; North Alabama</button>
     </div>
 
     <form id="searchform" class="searchrow" role="search">
@@ -120,6 +121,8 @@
       <button data-query="mental wellness" data-esquery="salud mental">Wellness / Bienestar</button>
       <button data-query="legal" data-esquery="abogado">Legal / Legal</button>
     </div>
+
+    <div id="coverage" class="coverage" role="status" hidden></div>
 
     <div id="categories" class="categories"></div>
 

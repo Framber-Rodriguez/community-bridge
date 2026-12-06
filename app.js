@@ -22,14 +22,13 @@ const words = {
     u911: 'Emergency', u988: 'Crisis line · call or text', u211: 'Talk to a local specialist',
     brandline: 'Good neighbors. Clear next steps.',
     findhelp: 'Find support', myplan: 'My plan', give: 'Give back', textsize: 'Larger text', pitch: 'Our story',
-    pilot: 'Huntsville, Alabama · Community pilot',
     hero: 'A little help.<br>A way <em>forward.</em>',
     herotext: "Life gets complicated. Finding support shouldn't. Connect with trusted local resources in English or Spanish, and leave with a clear next step.",
     guide: 'Help me find my way', browse: 'Browse resources',
     free: 'Free to use', everyone: 'Open to everyone', noaccount: 'No account needed', bilingual: 'English & Español',
     stronger: 'Stronger, together.', arttext: 'Support starts with connection.',
     statres: 'trusted resources', statcats: 'categories of support', statlang: 'languages', statcost: 'cost to you',
-    startwhere: 'Start where you are', need: 'What would make today easier?', local: 'Huntsville & North Alabama',
+    startwhere: 'Start where you are', need: 'What would make today easier?',
     searchph: 'Search food, a ride, a job, or describe what you need…', search: 'Search', reset: 'Reset',
     sourcenote: "Listings link to official sources. Review dates appear in each resource's details. Availability, hours, fees, and eligibility can change, so confirm with the provider before traveling. These organizations are independent of Community Bridge.",
     notsure: 'Not sure where to start?', oneat: 'One small step is a good start.',
@@ -71,14 +70,13 @@ const words = {
     u911: 'Emergencias', u988: 'Línea de crisis · llama o textea', u211: 'Habla con un especialista local',
     brandline: 'Buenos vecinos. Pasos claros.',
     findhelp: 'Buscar apoyo', myplan: 'Mi plan', give: 'Ayudar', textsize: 'Texto más grande', pitch: 'Nuestra idea',
-    pilot: 'Huntsville, Alabama · Piloto comunitario',
     hero: 'Un poco de ayuda.<br>Un camino <em>adelante.</em>',
     herotext: 'La vida se complica. Encontrar apoyo no debería. Conecta con recursos locales confiables en inglés o español y sal con un próximo paso claro.',
     guide: 'Ayúdame a encontrar apoyo', browse: 'Ver recursos',
     free: 'Gratis', everyone: 'Para todos', noaccount: 'Sin crear cuenta', bilingual: 'English & Español',
     stronger: 'Más fuertes, juntos.', arttext: 'El apoyo empieza con una conexión.',
     statres: 'recursos confiables', statcats: 'categorías de apoyo', statlang: 'idiomas', statcost: 'costo para ti',
-    startwhere: 'Empieza donde estás', need: '¿Qué haría tu día más fácil?', local: 'Huntsville y norte de Alabama',
+    startwhere: 'Empieza donde estás', need: '¿Qué haría tu día más fácil?',
     searchph: 'Busca comida, transporte, empleo o describe tu necesidad…', search: 'Buscar', reset: 'Restablecer',
     sourcenote: 'Las fichas enlazan a fuentes oficiales. Las fechas de revisión aparecen en cada recurso. La disponibilidad, horarios, tarifas y requisitos pueden cambiar; confirma con la organización antes de viajar. Son organizaciones independientes de Community Bridge.',
     notsure: '¿No sabes por dónde empezar?', oneat: 'Un pequeño paso es un buen comienzo.',
@@ -348,6 +346,9 @@ const faqs = [
   ["What if I can't find what I need?", '¿Qué hago si no encuentro lo que necesito?',
     'Call 211 to talk with a local specialist. In an emergency, call 911. For a mental health or emotional crisis, call or text 988.',
     'Llama al 211 para hablar con un especialista local. En una emergencia, llama al 911. Para una crisis emocional o de salud mental, llama o textea al 988.'],
+  ['Does it work outside Alabama?', '¿Funciona fuera de Alabama?',
+    'Yes. Enter your ZIP code and we show nationwide services that work anywhere in the U.S., and some links start the search at your ZIP. Our hand-reviewed local list covers Huntsville and North Alabama for now, and we plan to add more areas.',
+    'Sí. Escribe tu código postal y te mostramos servicios nacionales que funcionan en todo EE. UU.; algunos enlaces buscan desde tu código postal. Por ahora, nuestra lista local revisada cubre Huntsville y el norte de Alabama, y planeamos agregar más zonas.'],
   ['How do the QR codes work?', '¿Cómo funcionan los códigos QR?',
     "Point your phone's camera at a code and tap the link that appears. Printed plans include a code for every resource, so you can keep your plan on paper and still open each official website on your phone.",
     'Apunta la cámara de tu teléfono al código y toca el enlace que aparece. Los planes impresos incluyen un código por recurso, así puedes llevar tu plan en papel y abrir cada página oficial en tu teléfono.'],
@@ -377,23 +378,107 @@ const resources=[
 {"id": "caregiver211", "cat": "seniors", "name": "Caregiver & senior support referrals", "esname": "Referencias para cuidadores y mayores", "desc": "Explore referrals for home care, respite, and older-adult support through 211.", "esdesc": "Explora referencias de cuidado en casa, descanso del cuidador y apoyo para mayores mediante el 211.", "url": "https://www.211connectsalabama.org/get-help/", "terms": "caregiver senior care respite home care older adult elderly cuidador cuidado domicilio mayores descanso", "area": "Alabama", "esarea": "Alabama", "reviewed": "2026-10-26", "elig": "This is a referral resource. Each program sets its own eligibility, fees, and availability. Confirm directly before applying or traveling.", "eselig": "Este recurso ofrece referencias. Cada programa define requisitos, tarifas y disponibilidad. Confirma directamente antes de solicitar o viajar.", "steps": ["Open the official resource and find the service that fits your need.", "Contact the provider to confirm eligibility, fees, and current availability.", "Ask what documents or next steps are needed and save your follow-up date."], "essteps": ["Abre el recurso oficial y busca el servicio adecuado.", "Confirma requisitos, tarifas y disponibilidad con el proveedor.", "Pregunta por documentos y próximos pasos y anota una fecha de seguimiento."]}
 ];
 
+/* ---------- Nationwide resources (anywhere in the U.S.) ----------
+   `zipUrl` builds a link that starts the search at the visitor's ZIP code.
+   Reviewed 2026-12-06. */
+const NAT_STEPS = ['Open the official resource and search for your area.', 'Contact the program to confirm eligibility, fees, and availability.', 'Ask what documents to bring and save your follow-up date.'];
+const NAT_ESSTEPS = ['Abre el recurso oficial y busca tu zona.', 'Confirma requisitos, tarifas y disponibilidad con el programa.', 'Pregunta qué documentos llevar y anota una fecha de seguimiento.'];
+const NAT_ELIG = 'This nationwide service connects you with programs near you. Each program sets its own eligibility, fees, and availability.';
+const NAT_ESELIG = 'Este servicio nacional te conecta con programas cerca de ti. Cada programa define requisitos, tarifas y disponibilidad.';
+const nat = o => Object.assign({ national: true, reviewed: '2026-12-06', area: 'Nationwide', esarea: 'Todo EE. UU.', elig: NAT_ELIG, eselig: NAT_ESELIG, steps: NAT_STEPS, essteps: NAT_ESSTEPS }, o);
+const nationalResources = [
+  nat({ id: 'nat211', cat: 'housing', name: '211 · Local help line', esname: '211 · Línea de ayuda local', phone: '211', url: 'https://211.org/',
+    desc: 'Call 211 or search online to reach a local specialist for rent, utilities, food, and other needs.', esdesc: 'Llama al 211 o busca en línea para hablar con un especialista local sobre alquiler, servicios, comida y más.',
+    terms: 'housing rent shelter utility bill electricity water eviction help referral vivienda alquiler renta luz agua facturas desalojo ayuda' }),
+  nat({ id: 'natfindhelp', cat: 'essentials', name: 'findhelp.org · Search by ZIP', esname: 'findhelp.org · Busca por código postal', url: 'https://www.findhelp.org/', zipUrl: z => `https://www.findhelp.org/search_results/${z}`,
+    desc: 'Search free and reduced-cost programs near you: food, housing, health, money, work, and more.', esdesc: 'Busca programas gratuitos o de bajo costo cerca de ti: comida, vivienda, salud, dinero, empleo y más.',
+    terms: 'food pantry clothing essentials housing health money transport search directory comida ropa vivienda salud dinero transporte directorio' }),
+  nat({ id: 'natfood', cat: 'food', name: 'National Hunger Hotline', esname: 'Línea Nacional contra el Hambre', phone: '1-866-348-6479', esphone: '1-877-842-6273', url: 'https://www.hungerfreeamerica.org/en-us/national-hunger-hotline',
+    desc: 'Call 1-866-3-HUNGRY (English) or 1-877-8-HAMBRE (Spanish) to find food assistance near you.', esdesc: 'Llama al 1-877-8-HAMBRE (español) o 1-866-3-HUNGRY (inglés) para encontrar ayuda con alimentos cerca de ti.',
+    terms: 'food groceries hungry pantry meals snap comida alimentos despensa hambre' }),
+  nat({ id: 'natjobs', cat: 'jobs', name: 'American Job Centers', esname: 'Centros de Empleo (American Job Centers)', url: 'https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx', zipUrl: z => `https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=${z}`,
+    desc: 'Find a free job center near you for job search help, training, and résumé support (U.S. Department of Labor).', esdesc: 'Encuentra un centro de empleo gratuito cerca de ti para buscar trabajo, capacitación y ayuda con tu currículum.',
+    terms: 'job jobs employment work training resume career trabajo empleo capacitacion curriculum' }),
+  nat({ id: 'nathealth', cat: 'health', name: 'Community health centers', esname: 'Centros de salud comunitarios', url: 'https://findahealthcenter.hrsa.gov/',
+    desc: 'Find a federally funded health center. Many charge based on what you can pay.', esdesc: 'Encuentra un centro de salud con fondos federales. Muchos cobran según lo que puedes pagar.',
+    terms: 'health healthcare clinic doctor medical dental insurance salud clinica medico dentista seguro' }),
+  nat({ id: 'nat988', cat: 'health', name: '988 Suicide & Crisis Lifeline', esname: '988 Línea de Prevención del Suicidio y Crisis', phone: '988', url: 'https://988lifeline.org/',
+    desc: 'Free, confidential support 24/7 by call, text, or chat. Spanish available.', esdesc: 'Apoyo gratuito y confidencial 24/7 por llamada, texto o chat. Disponible en español.',
+    terms: 'crisis suicide mental wellness stress anxiety depression counseling crisis suicidio salud mental ansiedad estres depresion' }),
+  nat({ id: 'natlegal', cat: 'legal', name: 'LawHelp.org · Free legal aid', esname: 'LawHelp.org · Ayuda legal gratuita', url: 'https://www.lawhelp.org/',
+    desc: 'Find nonprofit legal aid and know-your-rights information for your state.', esdesc: 'Encuentra ayuda legal sin fines de lucro e información sobre tus derechos en tu estado.',
+    terms: 'legal lawyer eviction tenant rights attorney court abogado legal desalojo inquilino derechos corte' }),
+  nat({ id: 'natbenefits', cat: 'essentials', name: 'USA.gov Benefit Finder', esname: 'Buscador de beneficios de USA.gov', url: 'https://www.usa.gov/benefit-finder',
+    desc: 'Answer a few questions to see government benefits you may qualify for.', esdesc: 'Responde algunas preguntas para ver beneficios del gobierno para los que podrías calificar.',
+    terms: 'benefits snap medicaid assistance money financial government beneficios ayuda dinero gobierno' }),
+  nat({ id: 'natseniors', cat: 'seniors', name: 'Eldercare Locator', esname: 'Localizador de cuidado para mayores', phone: '1-800-677-1116', url: 'https://eldercare.acl.gov/',
+    desc: 'Connect older adults and caregivers with local aging services.', esdesc: 'Conecta a personas mayores y cuidadores con servicios locales para mayores.',
+    terms: 'senior older elderly aging caregiver disability mayor anciano cuidador discapacidad' }),
+  nat({ id: 'natchild', cat: 'family', name: 'Childcare.gov', esname: 'Childcare.gov · Cuidado infantil', url: 'https://childcare.gov/',
+    desc: 'Find child care options and help paying for child care in your state.', esdesc: 'Encuentra opciones de cuidado infantil y ayuda para pagarlo en tu estado.',
+    terms: 'child children family daycare childcare parent kids familia ninos hijos cuidado infantil guarderia' }),
+  nat({ id: 'natvets', cat: 'veterans', name: 'VA locations', esname: 'Ubicaciones del VA', url: 'https://www.va.gov/find-locations/',
+    desc: 'Find VA health care, benefits offices, and Vet Centers near you.', esdesc: 'Encuentra servicios de salud, oficinas de beneficios y Vet Centers del VA cerca de ti.',
+    terms: 'veteran veterans military service benefits va veterano militar beneficios' })
+];
+const allResources = resources.concat(nationalResources);
+const findResource = id => allResources.find(r => r.id === id);
+
+/* ---------- Regions with a hand-reviewed local list ----------
+   To add a region: add its resources, then an entry here with its ZIP prefixes
+   (first 3 digits) and a center point/radius for "Use my location". */
+const regions = [
+  { id: 'huntsville', name: 'Huntsville & North Alabama', esname: 'Huntsville y norte de Alabama', place: 'Huntsville, Alabama',
+    zipPrefixes: ['357', '358'], center: [34.7304, -86.5861], radiusKm: 130, ids: resources.map(r => r.id), ai: true }
+];
+
+/* ZIP prefix (first 3 digits) → state, for labels only. */
+const ZIP_STATES = [[5, 5, 'NY'], [6, 7, 'PR'], [8, 8, 'VI'], [9, 9, 'PR'], [10, 27, 'MA'], [28, 29, 'RI'], [30, 38, 'NH'], [39, 49, 'ME'], [50, 54, 'VT'], [55, 55, 'MA'], [56, 59, 'VT'],
+  [60, 69, 'CT'], [70, 89, 'NJ'], [100, 149, 'NY'], [150, 196, 'PA'], [197, 199, 'DE'], [200, 200, 'DC'], [201, 201, 'VA'], [202, 205, 'DC'], [206, 219, 'MD'], [220, 246, 'VA'],
+  [247, 268, 'WV'], [270, 289, 'NC'], [290, 299, 'SC'], [300, 319, 'GA'], [320, 349, 'FL'], [350, 369, 'AL'], [370, 385, 'TN'], [386, 397, 'MS'], [398, 399, 'GA'], [400, 427, 'KY'],
+  [430, 459, 'OH'], [460, 479, 'IN'], [480, 499, 'MI'], [500, 528, 'IA'], [530, 549, 'WI'], [550, 567, 'MN'], [569, 569, 'DC'], [570, 577, 'SD'], [580, 588, 'ND'], [590, 599, 'MT'],
+  [600, 629, 'IL'], [630, 658, 'MO'], [660, 679, 'KS'], [680, 693, 'NE'], [700, 714, 'LA'], [716, 729, 'AR'], [730, 732, 'OK'], [733, 733, 'TX'], [734, 749, 'OK'], [750, 799, 'TX'],
+  [800, 816, 'CO'], [820, 831, 'WY'], [832, 838, 'ID'], [840, 847, 'UT'], [850, 865, 'AZ'], [870, 884, 'NM'], [885, 885, 'TX'], [889, 898, 'NV'], [900, 961, 'CA'], [967, 968, 'HI'],
+  [969, 969, 'GU'], [970, 979, 'OR'], [980, 994, 'WA'], [995, 999, 'AK']];
+const stateForZip = zip => { const p = Number(String(zip).slice(0, 3)); return (ZIP_STATES.find(([a, b]) => p >= a && p <= b) || [])[2] || ''; };
+const regionForZip = zip => regions.find(r => r.zipPrefixes.some(p => String(zip).startsWith(p))) || null;
+const distanceKm = ([a, b], [c, d]) => {
+  const rad = x => x * Math.PI / 180, dLat = rad(c - a), dLon = rad(d - b);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a)) * Math.cos(rad(c)) * Math.sin(dLon / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+};
+
 /* ---------- State & storage ---------- */
 let plan = {}, category = '', query = '', view = 'discover', largeText = false;
-let guideState = { step: 0, need: '', zip: '35896', schedule: 'any', selected: [] };
+let loc = null; // { zip, regionId, source: 'zip' | 'gps' | 'skip' } — stays on this device
+let guideState = { step: 0, need: '', zip: '', schedule: 'any', selected: [] };
 try {
   lang = localStorage.getItem('cb-lang') === 'es' ? 'es' : 'en';
   largeText = localStorage.getItem('cb-large') === '1';
+  loc = JSON.parse(localStorage.getItem('cb-loc') || 'null');
   const saved = JSON.parse(localStorage.getItem('cb-plan') || '{}');
-  for (const r of resources) if (Array.isArray(saved[r.id])) plan[r.id] = r.steps.map((_, i) => Boolean(saved[r.id][i]));
+  for (const r of allResources) if (Array.isArray(saved[r.id])) plan[r.id] = r.steps.map((_, i) => Boolean(saved[r.id][i]));
 } catch { /* storage unavailable: the app still works for this visit */ }
-const urlLang = new URLSearchParams(location.search).get('lang');
+const urlParams = new URLSearchParams(location.search);
+const urlLang = urlParams.get('lang');
 if (urlLang === 'es' || urlLang === 'en') lang = urlLang;
+if (/^\d{5}$/.test(urlParams.get('zip') || '')) loc = { zip: urlParams.get('zip'), regionId: regionForZip(urlParams.get('zip'))?.id || null, source: 'zip' };
+
+const activeRegion = () => (loc && regions.find(r => r.id === loc.regionId)) || null;
+const visibleResources = () => {
+  const region = activeRegion();
+  return region ? resources.filter(r => region.ids.includes(r.id)).concat(nationalResources) : nationalResources;
+};
+const resUrl = r => (r.zipUrl && loc?.zip ? r.zipUrl(loc.zip) : r.url);
+const resPhone = r => (lang === 'es' && r.esphone) || r.phone;
+const telHref = p => 'tel:' + p.replace(/\D/g, '');
 
 function persist() {
   try {
     localStorage.setItem('cb-plan', JSON.stringify(plan));
     localStorage.setItem('cb-lang', lang);
     localStorage.setItem('cb-large', largeText ? '1' : '0');
+    localStorage.setItem('cb-loc', JSON.stringify(loc));
   } catch {
     toast(t('Storage is unavailable. Keep this page open or print your plan.', 'No hay almacenamiento. Mantén la página abierta o imprime tu plan.'));
   }
@@ -430,7 +515,6 @@ function renderLanguage() {
   $('#sort option[value=name]').textContent = t('Name A–Z', 'Nombre A–Z');
   $('#saved-label').textContent = t('Saved only', 'Solo guardados');
   $('#try-label').textContent = t('Popular:', 'Populares:');
-  $('#stat-resources').textContent = resources.length;
   $('#stat-cats').textContent = cats.length;
   $('#preplist').innerHTML = prepItems.map(([icon, en, es, den, des]) =>
     `<li><span class="icon">${svg(icon)}</span><div><strong>${t(en, es)}</strong><span>${t(den, des)}</span></div></li>`).join('');
@@ -439,12 +523,96 @@ function renderLanguage() {
   $('#site-qr').outerHTML = `<figure class="qrframe" id="site-qr">${QR.toSVG(siteURL(), qrLabel(siteURL()))}<figcaption>${t('Point your camera here', 'Apunta tu cámara aquí')}</figcaption></figure>`;
   $$('[data-qr]').forEach(f => { f.innerHTML = QR.toSVG(f.dataset.qr, qrLabel(f.dataset.qr)) + `<figcaption>${t('Scan me', 'Escanéame')}</figcaption>`; });
   $('#sharebtn').hidden = !navigator.share;
-  renderCategories(); renderResources(); renderPlan();
+  renderLocation(); renderCategories(); renderResources(); renderPlan();
+}
+
+/* ---------- Location: header chip, coverage notice, hero label ---------- */
+function locationLabel() {
+  const region = activeRegion();
+  if (loc?.zip) return `${loc.zip}${stateForZip(loc.zip) ? ' · ' + stateForZip(loc.zip) : ''}`;
+  if (region) return t(region.name, region.esname);
+  return t('Set location', 'Tu ubicación');
+}
+function renderLocation() {
+  const region = activeRegion();
+  $('#loctext').textContent = locationLabel();
+  $('#locbtn').setAttribute('aria-label', t('Location: ', 'Ubicación: ') + locationLabel() + '. ' + t('Change location', 'Cambiar ubicación'));
+  $('#pilot').textContent = region ? `${region.place} · ${t('Community pilot', 'Piloto comunitario')}` : t('Nationwide services · Local pilot in Huntsville, AL', 'Servicios en todo EE. UU. · Piloto local en Huntsville, AL');
+  $('#localtag').textContent = region ? t(region.name, region.esname) : loc?.zip ? t(`Nationwide · near ${loc.zip}`, `Todo EE. UU. · cerca de ${loc.zip}`) : t('Nationwide', 'Todo EE. UU.');
+  $('#stat-resources').textContent = visibleResources().length;
+  let notice = '';
+  if (!loc || loc.source === 'skip') {
+    notice = `<p><strong>${t('Add your ZIP code to see help near you.', 'Agrega tu código postal para ver ayuda cerca de ti.')}</strong> ${t('We show a local list where we have one, and nationwide services everywhere in the U.S.', 'Mostramos una lista local donde la tenemos y servicios nacionales en todo EE. UU.')}</p>
+      <button class="btn primary small" data-loc>${t('Add my ZIP', 'Agregar mi código postal')}</button>`;
+  } else if (!region) {
+    const where = loc.zip ? `${loc.zip}${stateForZip(loc.zip) ? ' (' + stateForZip(loc.zip) + ')' : ''}` : t('your area', 'tu zona');
+    notice = `<p><strong>${t(`We don't have a local list for ${where} yet.`, `Aún no tenemos una lista local para ${where}.`)}</strong> ${t('These nationwide services can connect you with help near you' + (loc.zip ? ', and some links start the search at your ZIP.' : '.'), 'Estos servicios nacionales pueden conectarte con ayuda cerca de ti' + (loc.zip ? ', y algunos enlaces buscan desde tu código postal.' : '.'))}</p>
+      <div class="coverage-actions"><button class="btn outline small" data-loc>${t('Change location', 'Cambiar ubicación')}</button><button class="btn text small" data-view="give">${t('Help add your area →', 'Ayuda a agregar tu zona →')}</button></div>`;
+  }
+  $('#coverage').innerHTML = notice;
+  $('#coverage').hidden = !notice;
+}
+
+function setLocation(next, { quiet = false } = {}) {
+  loc = next;
+  if (category && !visibleResources().some(r => r.cat === category)) category = '';
+  persist(); renderLanguage();
+  if (quiet || next.source === 'skip') return;
+  const region = activeRegion();
+  toast(region ? t(`Showing local help for ${region.name}.`, `Mostrando ayuda local para ${region.esname}.`)
+    : t('Showing nationwide services near you.', 'Mostrando servicios nacionales cerca de ti.'));
+}
+
+function locationPrompt(first = false) {
+  modal(`<span class="modaleyebrow">${first ? t('WELCOME · BIENVENIDO', 'BIENVENIDO · WELCOME') : t('YOUR LOCATION', 'TU UBICACIÓN')}</span>
+    <h2 class="modal-title">${t('Where are you looking for help?', '¿Dónde buscas ayuda?')}</h2>
+    <p class="modalcopy">${t('Enter your ZIP code. We’ll show local resources where we have them, and nationwide services anywhere in the U.S.', 'Escribe tu código postal. Te mostraremos recursos locales donde los tenemos y servicios nacionales en todo EE. UU.')}</p>
+    <form id="locform">
+      <label class="field">${t('ZIP code', 'Código postal')}
+        <input id="loczip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="35801" value="${escapeHTML(loc?.zip || '')}" required></label>
+      <p id="locstatus" class="hint" role="status"></p>
+      <div class="modalactions">
+        <button type="button" class="btn outline" id="usegps">📍 ${t('Use my location', 'Usar mi ubicación')}</button>
+        <button class="btn primary" type="submit">${t('Show help near me →', 'Ver ayuda cerca de mí →')}</button>
+      </div>
+    </form>
+    <p class="hint loc-privacy">🔒 ${t('Your ZIP and location stay on this device. Your location is compared on your device and is never sent anywhere.', 'Tu código postal y ubicación se quedan en este dispositivo. Tu ubicación se compara en tu dispositivo y nunca se envía.')}</p>
+    <div class="loc-skip">
+      <button class="btn text small" id="skiploc">${t('Explore without a ZIP', 'Explorar sin código postal')}</button>
+      ${first ? `<button class="btn text small" id="loclang">${lang === 'en' ? 'Ver en español' : 'View in English'}</button>` : ''}
+    </div>`);
+  const status = msg => { $('#locstatus').textContent = msg; };
+  $('#locform').onsubmit = e => {
+    e.preventDefault();
+    const zip = $('#loczip').value.trim();
+    if (!/^\d{5}$/.test(zip)) { status(t('Please enter a 5-digit ZIP code.', 'Escribe un código postal de 5 dígitos.')); return; }
+    close();
+    setLocation({ zip, regionId: regionForZip(zip)?.id || null, source: 'zip' });
+  };
+  $('#skiploc').onclick = () => { close(); setLocation({ zip: '', regionId: null, source: 'skip' }); };
+  if ($('#loclang')) $('#loclang').onclick = () => { lang = lang === 'en' ? 'es' : 'en'; persist(); renderLanguage(); locationPrompt(true); };
+  $('#usegps').onclick = () => {
+    if (!navigator.geolocation) { status(t('Location is not available on this device. Please enter your ZIP.', 'La ubicación no está disponible en este dispositivo. Escribe tu código postal.')); return; }
+    status(t('Finding your location…', 'Buscando tu ubicación…'));
+    navigator.geolocation.getCurrentPosition(pos => {
+      const here = [pos.coords.latitude, pos.coords.longitude];
+      const region = regions.find(r => distanceKm(here, r.center) <= r.radiusKm);
+      if (region) {
+        close();
+        setLocation({ zip: $('#loczip')?.value.match(/^\d{5}$/) ? $('#loczip').value : '', regionId: region.id, source: 'gps' });
+      } else {
+        status(t('We don’t have a local list for your area yet. Enter your ZIP so nationwide links can search near you.', 'Aún no tenemos una lista local para tu zona. Escribe tu código postal para que los enlaces nacionales busquen cerca de ti.'));
+        $('#loczip').focus();
+      }
+    }, () => status(t('We couldn’t get your location. Please enter your ZIP instead.', 'No pudimos obtener tu ubicación. Escribe tu código postal.')),
+    { timeout: 10000, maximumAge: 600000 });
+  };
 }
 
 function renderCategories() {
   $('#categories').innerHTML = cats.map(([id, en, es]) => {
-    const n = resources.filter(r => r.cat === id).length;
+    const n = visibleResources().filter(r => r.cat === id).length;
+    if (!n) return '';
     return `<button class="category ${category === id ? 'active' : ''}" style="--c:${catColors[id]}" data-cat="${id}" aria-pressed="${category === id}">
       <span class="icon" style="--c:${catColors[id]}">${svg(id)}</span>
       <span>${t(en, es)}<small>${n} ${n === 1 ? t('resource', 'recurso') : t('resources', 'recursos')}</small></span></button>`;
@@ -457,17 +625,17 @@ function resourceCard(r) {
     <div class="cardtop"><span class="icon" style="--c:${catColors[r.cat]}">${svg(r.cat)}</span>
       <button class="save ${saved ? 'saved' : ''}" data-save="${r.id}" aria-pressed="${saved}"
         aria-label="${escapeHTML(t(saved ? 'Remove from plan' : 'Save to plan', saved ? 'Quitar del plan' : 'Guardar en el plan'))}: ${escapeHTML(t(r.name, r.esname))}">${saved ? '♥' : '♡'}</button></div>
-    <span class="tag">${catName(r.cat)}</span>
+    <span class="tag">${catName(r.cat)}${r.national ? ` <span class="natbadge">${t('Nationwide', 'Nacional')}</span>` : ''}</span>
     <h3>${t(r.name, r.esname)}</h3>
     <p>${t(r.desc, r.esdesc)}</p>
     <div class="cardfoot"><small>⌖ ${t(r.area, r.esarea)}</small>
-      ${r.phone ? `<a class="badge-phone" href="tel:${r.phone}">☎ ${r.phone}</a>` : ''}
+      ${r.phone ? `<a class="badge-phone" href="${telHref(resPhone(r))}">☎ ${resPhone(r)}</a>` : ''}
       <button data-detail="${r.id}">${t('Next steps →', 'Próximos pasos →')}</button></div>
   </article>`;
 }
 
 function renderResources() {
-  let list = resources.filter(r => (!category || r.cat === category) && (!query || matches(r, query)) && (!$('#saved-only').checked || plan[r.id]));
+  let list = visibleResources().filter(r => (!category || r.cat === category) && (!query || matches(r, query)) && (!$('#saved-only').checked || plan[r.id]));
   if ($('#sort').value === 'name') list.sort((a, b) => t(a.name, a.esname).localeCompare(t(b.name, b.esname)));
   else if (query) list.sort((a, b) => matchScore(b, query) - matchScore(a, query));
   $('#results-title').textContent = query ? t('Support for your search', 'Apoyo para tu búsqueda')
@@ -482,7 +650,7 @@ function renderResources() {
 }
 
 function renderPlan() {
-  const saved = resources.filter(r => plan[r.id]);
+  const saved = allResources.filter(r => plan[r.id]);
   const total = saved.reduce((a, r) => a + plan[r.id].length, 0);
   const done = saved.reduce((a, r) => a + plan[r.id].filter(Boolean).length, 0);
   const pct = total ? Math.round(done / total * 100) : 0;
@@ -496,10 +664,10 @@ function renderPlan() {
       <div class="tasks">${t(r.steps, r.essteps).map((s, i) => `<label class="${plan[r.id][i] ? 'done' : ''}"><input type="checkbox" data-task="${r.id}:${i}" ${plan[r.id][i] ? 'checked' : ''}><span>${s}</span></label>`).join('')}</div>
       <div class="planbottom">
         <div style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-start">
-          <a class="btn outline small" href="${r.url}" target="_blank" rel="noopener">${t('Official website ↗', 'Página oficial ↗')}</a>
-          ${r.phone ? `<a class="btn text small" href="tel:${r.phone}">☎ ${t('Call', 'Llamar al')} ${r.phone}</a>` : ''}
+          <a class="btn outline small" href="${resUrl(r)}" target="_blank" rel="noopener">${t('Official website ↗', 'Página oficial ↗')}</a>
+          ${r.phone ? `<a class="btn text small" href="${telHref(resPhone(r))}">☎ ${t('Call', 'Llamar al')} ${resPhone(r)}</a>` : ''}
         </div>
-        ${qrFigure(r.url, t('Scan to open', 'Escanea para abrir'), 'small')}
+        ${qrFigure(resUrl(r), t('Scan to open', 'Escanea para abrir'), 'small')}
       </div></article>`).join('')
     : `<div class="empty"><h2>${t('Your next chapter starts here.', 'Tu nueva etapa empieza aquí.')}</h2>
       <p>${t('Save a resource with the heart button, or build a plan with the guided assessment.', 'Guarda un recurso con el corazón o crea un plan con la guía.')}</p>
@@ -526,7 +694,7 @@ function toast(msg) {
 }
 
 function toggleSave(id) {
-  if (plan[id]) delete plan[id]; else plan[id] = resources.find(r => r.id === id).steps.map(() => false);
+  if (plan[id]) delete plan[id]; else plan[id] = findResource(id).steps.map(() => false);
   persist(); renderResources(); renderPlan();
   toast(t(plan[id] ? 'Added to your plan' : 'Removed from your plan', plan[id] ? 'Añadido a tu plan' : 'Eliminado de tu plan'));
 }
@@ -540,7 +708,7 @@ function modal(content) {
 const close = () => $('#modal').close();
 
 function detail(id) {
-  const r = resources.find(r => r.id === id);
+  const r = findResource(id);
   const reviewed = r.reviewed || '2026-10-14';
   modal(`<span class="modaleyebrow">${catName(r.cat).toUpperCase()} · ${t('OFFICIAL SOURCE', 'FUENTE OFICIAL')}</span>
     <h2 class="modal-title">${t(r.name, r.esname)}</h2>
@@ -549,7 +717,7 @@ function detail(id) {
         <p class="modalcopy">${t(r.desc, r.esdesc)}</p>
         <p class="hint">⌖ ${t(r.area, r.esarea)}</p>
       </div>
-      <div class="detail-qr">${qrFigure(r.url, '', '')}<p>${t('Scan to open the official site on your phone', 'Escanea para abrir la página oficial en tu teléfono')}</p></div>
+      <div class="detail-qr">${qrFigure(resUrl(r), '', '')}<p>${t('Scan to open the official site on your phone', 'Escanea para abrir la página oficial en tu teléfono')}</p></div>
     </div>
     <h3>${t('What to know', 'Qué debes saber')}</h3>
     <p class="modalcopy">${t(r.elig, r.eselig)}</p>
@@ -559,8 +727,8 @@ function detail(id) {
     <div class="modalactions">
       <button class="btn outline" id="detail-save">${t(plan[id] ? 'Saved to plan ✓' : 'Save to my plan', plan[id] ? 'Guardado ✓' : 'Guardar en mi plan')}</button>
       <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-        ${r.phone ? `<a class="btn outline" href="tel:${r.phone}">☎ ${t('Call', 'Llamar al')} ${r.phone}</a>` : ''}
-        <a class="btn primary" href="${r.url}" target="_blank" rel="noopener">${t('Official website ↗', 'Página oficial ↗')}</a>
+        ${r.phone ? `<a class="btn outline" href="${telHref(resPhone(r))}">☎ ${t('Call', 'Llamar al')} ${resPhone(r)}</a>` : ''}
+        <a class="btn primary" href="${resUrl(r)}" target="_blank" rel="noopener">${t('Official website ↗', 'Página oficial ↗')}</a>
       </div>
     </div>`);
   $('#detail-save').onclick = () => { if (!plan[id]) toggleSave(id); $('#detail-save').textContent = t('Saved to plan ✓', 'Guardado ✓'); };
@@ -568,7 +736,7 @@ function detail(id) {
 
 /* ---------- Guided assessment (3 steps) ---------- */
 function startGuide() {
-  guideState = { step: 0, need: '', zip: '35896', schedule: 'any', selected: [] };
+  guideState = { step: 0, need: '', zip: loc?.zip || '', schedule: 'any', selected: [] };
   guide();
 }
 function guide() {
@@ -622,9 +790,9 @@ function guideStepContext(s, stepbar) {
           <option value="afternoon">${t('Afternoons', 'Por la tarde')}</option>
           <option value="weekend">${t('Weekends', 'Fines de semana')}</option>
         </select></label>
-      <label class="ai-choice"><input id="use-ai" type="checkbox" checked><span>${t('Use live AI to understand my needs', 'Usar IA en vivo para entender mis necesidades')}
-        <small>${t('Your description, ZIP, schedule, and language will be sent to OpenAI when you continue. You can uncheck this for matching on your device.', 'Tu descripción, código postal, horario e idioma se enviarán a OpenAI al continuar. Desmarca para buscar en tu dispositivo.')}</small></span></label>
-      <p class="hint">${t('This pilot covers Huntsville and North Alabama. Your ZIP provides context; results are not distance-ranked. We cannot confirm opening hours or availability.', 'Este piloto cubre Huntsville y el norte de Alabama. El código da contexto; no ordenamos por distancia ni confirmamos horarios o disponibilidad.')}</p>
+      ${!loc?.zip || activeRegion()?.ai ? `<label class="ai-choice"><input id="use-ai" type="checkbox" checked><span>${t('Use live AI to understand my needs', 'Usar IA en vivo para entender mis necesidades')}
+        <small>${t('Your description, ZIP, schedule, and language will be sent to OpenAI when you continue. You can uncheck this for matching on your device.', 'Tu descripción, código postal, horario e idioma se enviarán a OpenAI al continuar. Desmarca para buscar en tu dispositivo.')}</small></span></label>` : ''}
+      <p class="hint">${t('Our local list covers Huntsville and North Alabama, and live AI works there. Everywhere else we suggest nationwide services. Results are not distance-ranked, and we cannot confirm hours or availability.', 'Nuestra lista local cubre Huntsville y el norte de Alabama, y la IA funciona ahí. En otras zonas sugerimos servicios nacionales. No ordenamos por distancia ni confirmamos horarios o disponibilidad.')}</p>
       <div class="modalactions">
         <button type="button" class="btn text" id="back">${t('← Back', '← Atrás')}</button>
         <button class="btn primary" type="submit">${t('Find my next steps →', 'Buscar mis próximos pasos →')}</button>
@@ -636,10 +804,12 @@ function guideStepContext(s, stepbar) {
     e.preventDefault();
     s.zip = $('#zip').value;
     s.schedule = $('#schedule').value;
-    s.selected = resources.filter(r => matches(r, s.need)).map(r => r.id);
-    if (!s.selected.length) s.selected = ['housing211', 'family211'];
+    if (s.zip !== loc?.zip) setLocation({ zip: s.zip, regionId: regionForZip(s.zip)?.id || null, source: 'zip' }, { quiet: true });
+    const region = activeRegion();
+    s.selected = visibleResources().filter(r => matches(r, s.need)).map(r => r.id);
+    if (!s.selected.length) s.selected = region ? ['housing211', 'family211'] : ['nat211', 'natfindhelp'];
     s.ai = null; s.aiError = '';
-    if ($('#use-ai').checked) {
+    if ($('#use-ai')?.checked && region?.ai) {
       const submit = $('#context-form button[type=submit]');
       submit.disabled = true;
       submit.textContent = t('Finding your next steps…', 'Buscando tus próximos pasos…');
@@ -654,7 +824,7 @@ function guideStepContext(s, stepbar) {
         if (!response.ok) throw Error(data.code || 'ai_unavailable');
         if (data.mode !== 'live-ai' || !Array.isArray(data.recommendations)) throw Error('ai_unavailable');
         s.ai = data;
-        s.selected = data.recommendations.map(r => r.id).filter(id => resources.some(r => r.id === id));
+        s.selected = data.recommendations.map(r => r.id).filter(id => allResources.some(r => r.id === id));
         if (!s.selected.length) s.selected = ['housing211'];
       } catch (error) {
         s.aiError = error.message;
@@ -665,7 +835,7 @@ function guideStepContext(s, stepbar) {
   };
 }
 function guideStepResults(s, stepbar) {
-  const rec = resources.filter(r => s.selected.includes(r.id));
+  const rec = allResources.filter(r => s.selected.includes(r.id));
   const source = s.ai
     ? `<div class="ai-result"><strong>✳ ${t('Live AI · Based on reviewed resources', 'IA en vivo · Basada en recursos revisados')}</strong><p>${escapeHTML(s.ai.summary)}</p></div>`
     : s.aiError
@@ -677,7 +847,7 @@ function guideStepResults(s, stepbar) {
     <h2 class="modal-title">${t('Here’s a place to start.', 'Aquí puedes empezar.')}</h2>
     <p class="modalcopy">${t('These resources may help with the needs you described. Select the ones to include in your plan.', 'Estos recursos podrían ayudarte. Selecciona los que quieres incluir en tu plan.')}</p>
     ${s.schedule !== 'any' ? `<div class="warning">${t('Your schedule matters. Contact each provider to confirm a time that works for you. Early-morning transit may not cover your start time.', 'Tu horario importa. Confirma una hora conveniente con cada organización. El transporte temprano podría no cubrir tu entrada al trabajo.')}</div>` : ''}
-    ${!s.zip.startsWith('358') && !s.zip.startsWith('357') ? `<p class="warning">${t('Some results may be outside your area. Contact 211 for referrals that serve your ZIP.', 'Algunos resultados pueden estar fuera de tu zona. Contacta al 211 para referencias en tu código postal.')}</p>` : ''}
+    ${!activeRegion() ? `<p class="warning">${t('We don’t have a local list for your ZIP yet, so these are nationwide services that can connect you with help near you. You can also call 211.', 'Aún no tenemos una lista local para tu código postal, así que estos son servicios nacionales que pueden conectarte con ayuda cerca de ti. También puedes llamar al 211.')}</p>` : ''}
     ${rec.map(r => `<div class="matchcard"><label><input type="checkbox" data-choose="${r.id}" checked><span><strong>${t(r.name, r.esname)}</strong><small>${t(r.area, r.esarea)}</small>${s.ai ? `<p class="match-reason">${escapeHTML(s.ai.recommendations.find(x => x.id === r.id)?.reason || '')}</p>` : ''}</span></label></div>`).join('')}
     ${s.ai?.caution ? `<p class="warning">${escapeHTML(s.ai.caution)}</p>` : ''}
     <p class="hint">${t('Matches are suggestions, not eligibility decisions. Your story is not saved. Checklist items stay on this device.', 'Son sugerencias, no decisiones de elegibilidad. Tu descripción no se guarda. Las tareas se guardan en este dispositivo.')}</p>
@@ -689,7 +859,7 @@ function guideStepResults(s, stepbar) {
   $('#finish').onclick = () => {
     const ids = $$('[data-choose]:checked').map(e => e.dataset.choose);
     if (!ids.length) { toast(t('Select at least one resource.', 'Selecciona al menos un recurso.')); return; }
-    ids.forEach(id => { if (!plan[id]) plan[id] = resources.find(r => r.id === id).steps.map(() => false); });
+    ids.forEach(id => { if (!plan[id]) plan[id] = findResource(id).steps.map(() => false); });
     persist(); renderResources(); close(); setView('plan');
     toast(t('Your next steps are ready.', 'Tus próximos pasos están listos.'));
     guideState.need = '';
@@ -719,7 +889,7 @@ function calendar() {
     e.preventDefault();
     const start = new Date($('#reminderdate').value + 'T12:00:00');
     const end = new Date(start); end.setDate(end.getDate() + 1);
-    const txt = resources.filter(r => plan[r.id]).map(r => t(r.name, r.esname) + ' - ' + r.url).join('\n');
+    const txt = allResources.filter(r => plan[r.id]).map(r => t(r.name, r.esname) + " - " + resUrl(r)).join('\n');
     const esc = s => s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
     download([
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Community Bridge//Action Plan//EN', 'BEGIN:VEVENT',
@@ -760,7 +930,7 @@ const brandSVG = '<span class="brandmark"><svg viewBox="0 0 48 48" fill="none"><
 let printMode = '';
 
 function renderPrintPlan() {
-  const saved = resources.filter(r => plan[r.id]);
+  const saved = allResources.filter(r => plan[r.id]);
   const date = new Date().toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   $('#printarea').innerHTML = `<div class="p-head">
       <div><h1>${t('My Community Bridge plan', 'Mi plan de Community Bridge')}</h1>
@@ -769,9 +939,9 @@ function renderPrintPlan() {
     </div>
     ${saved.map(r => `<section class="p-item"><div>
         <h2>${t(r.name, r.esname)}</h2>
-        <div class="p-meta">${catName(r.cat)} · ${t(r.area, r.esarea)}${r.phone ? ' · ☎ ' + r.phone : ''}<br>${r.url}</div>
+        <div class="p-meta">${catName(r.cat)} · ${t(r.area, r.esarea)}${r.phone ? ' · ☎ ' + resPhone(r) : ''}<br>${resUrl(r)}</div>
         <ul>${t(r.steps, r.essteps).map((s, i) => `<li>${plan[r.id][i] ? '☑' : '☐'} ${s}</li>`).join('')}</ul>
-      </div><div class="p-qrcell">${QR.toSVG(r.url, qrLabel(r.url))}${t('Official website', 'Página oficial')}</div></section>`).join('')}
+      </div><div class="p-qrcell">${QR.toSVG(resUrl(r), qrLabel(resUrl(r)))}${t('Official website', 'Página oficial')}</div></section>`).join('')}
     <p class="p-foot">${t('Emergency: 911 · Crisis line (call or text): 988 · Local referrals: 211. Confirm hours, fees, and eligibility with each provider. Listed organizations are independent of Community Bridge.', 'Emergencias: 911 · Línea de crisis (llama o textea): 988 · Referencias locales: 211. Confirma horarios, tarifas y requisitos con cada organización. Las organizaciones son independientes de Community Bridge.')}</p>`;
 }
 
@@ -783,8 +953,8 @@ function renderFlyer() {
     <div class="flyer-qr">${QR.toSVG(url, qrLabel(url))}</div>
     <div class="flyer-url">${url}</div>
     <div class="flyer-cols">
-      <div><h3>Scan with your phone camera</h3>Food, rides, jobs, housing, family, health, legal help and more in Huntsville &amp; North Alabama. Free. No account needed.</div>
-      <div><h3>Escanea con la cámara de tu teléfono</h3>Comida, transporte, empleo, vivienda, familia, salud, ayuda legal y más en Huntsville y el norte de Alabama. Gratis. Sin crear cuenta.</div>
+      <div><h3>Scan with your phone camera</h3>Food, rides, jobs, housing, family, health, legal help and more. Local help in Huntsville &amp; North Alabama, plus nationwide services anywhere in the U.S. Free. No account needed.</div>
+      <div><h3>Escanea con la cámara de tu teléfono</h3>Comida, transporte, empleo, vivienda, familia, salud, ayuda legal y más. Ayuda local en Huntsville y el norte de Alabama, y servicios nacionales en todo EE. UU. Gratis. Sin crear cuenta.</div>
     </div>
     <div class="flyer-help"><b>911</b> Emergency / Emergencias · <b>988</b> Crisis line, call or text / Línea de crisis · <b>211</b> Local referrals / Referencias locales</div>
   </div>`;
@@ -857,6 +1027,7 @@ document.addEventListener('click', e => {
   if (b.dataset.save) toggleSave(b.dataset.save);
   if (b.dataset.detail) detail(b.dataset.detail);
   if (b.hasAttribute('data-guide')) startGuide();
+  if (b.hasAttribute('data-loc')) locationPrompt();
   if (b.dataset.query !== undefined) {
     category = '';
     query = t(b.dataset.query, b.dataset.esquery);
@@ -888,6 +1059,7 @@ $('#language').onclick = () => {
   if (urlLang) history.replaceState(null, '', location.pathname);
   persist(); close(); renderLanguage();
 };
+$('#locbtn').onclick = () => locationPrompt();
 $('#textsize').onclick = () => { largeText = !largeText; persist(); renderLanguage(); };
 $('#start').onclick = startGuide;
 $('#guided-bottom').onclick = startGuide;
@@ -917,3 +1089,5 @@ $('#clearplan').onclick = () => {
 };
 
 renderLanguage();
+// First visit: ask where the visitor is (skippable; never blocks the page).
+if (!loc) setTimeout(() => { if (!$('#modal').open) locationPrompt(true); }, 400);
